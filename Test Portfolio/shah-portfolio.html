@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Shah — Portfolio</title>
+    <meta
+      name="description"
+      content="Shah's personal portfolio. Add your projects, skills and contact info."
+    />
+    <style>
+      :root {
+        --bg: #0f1724;
+        --card: #0b1220;
+        --muted: #94a3b8;
+        --accent: #7c3aed;
+        --glass: rgba(255, 255, 255, 0.04);
+        --maxw: 1100px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+        background: linear-gradient(180deg, #071021 0%, var(--bg) 100%);
+        color: #e6eef8;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.45;
+        padding: 32px 20px;
+        display: flex;
+        justify-content: center;
+      }
+      .wrap {
+        width: 100%;
+        max-width: var(--maxw);
+      }
+
+      /* NAV */
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+      .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .logo {
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--accent), #3b82f6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+      }
+      nav {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      a.btn {
+        padding: 10px 14px;
+        border-radius: 10px;
+        text-decoration: none;
+        color: inherit;
+        background: var(--glass);
+        border: 1px solid rgba(255, 255, 255, 0.03);
+      }
+      a.cta {
+        background: linear-gradient(90deg, var(--accent), #06b6d4);
+        color: white;
+        box-shadow: 0 6px 18px rgba(124, 58, 237, 0.18);
+      }
+
+      /* HERO */
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 28px;
+        align-items: center;
+        margin-bottom: 28px;
+      }
+      .card {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(255, 255, 255, 0.01)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.03);
+        padding: 26px;
+        border-radius: 16px;
+      }
+      .hero h1 {
+        margin: 0 0 8px;
+        font-size: 28px;
+      }
+      .lead {
+        color: var(--muted);
+        margin-bottom: 16px;
+      }
+
+      .avatar {
+        width: 100%;
+        height: 100%;
+        min-height: 220px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* PROJECTS */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 16px;
+      }
+      .project {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .project img {
+        width: 100%;
+        height: 140px;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+      .proj-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      /* SKILLS */
+      .skills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .pill {
+        background: rgba(255, 255, 255, 0.03);
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.02);
+        color: var(--muted);
+      }
+      .prog {
+        height: 10px;
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .prog > i {
+        display: block;
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--accent), #06b6d4);
+      }
+
+      /* CONTACT */
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      input,
+      textarea {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.04);
+        padding: 10px;
+        border-radius: 8px;
+        color: inherit;
+      }
+      textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      footer {
+        margin-top: 26px;
+        color: var(--muted);
+        font-size: 13px;
+        text-align: center;
+      }
+
+      /* responsive */
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .avatar {
+          min-height: 180px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <div class="logo">S</div>
+          <div>
+            <div style="font-weight: 700">Shah</div>
+            <div style="font-size: 12px; color: var(--muted)">
+              Student • Developer • Cybersecurity Enthusiast
+            </div>
+          </div>
+        </div>
+        <nav>
+          <a class="btn" href="#projects">Projects</a>
+          <a class="btn" href="#about">About</a>
+          <a class="btn" href="#contact">Contact</a>
+          <a class="btn cta" href="#contact">Hire me</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <div class="card">
+          <h1>Hi — I'm Shah.</h1>
+          <p class="lead">
+            I'm a student in Computer Science at Ontario Tech University. I
+            build small web apps, tools and enjoy cybersecurity. Below are some
+            projects and ways to contact me.
+          </p>
+          <div
+            style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px"
+          >
+            <a class="btn" href="#projects">See projects</a>
+            <a class="btn" href="#about">My story</a>
+            <a class="btn" href="/resume.pdf" target="_blank">Download CV</a>
+          </div>
+
+          <hr
+            style="
+              margin: 18px 0;
+              border: none;
+              height: 1px;
+              background: rgba(255, 255, 255, 0.02);
+            "
+          />
+          <div
+            style="
+              display: flex;
+              gap: 12px;
+              align-items: center;
+              justify-content: space-between;
+              flex-wrap: wrap;
+            "
+          >
+            <div>
+              <div style="font-size: 13px; color: var(--muted)">Location</div>
+              <div>Toronto, Ontario</div>
+            </div>
+            <div>
+              <div style="font-size: 13px; color: var(--muted)">Email</div>
+              <div>fiaz3400@gmail.com</div>
+            </div>
+            <div>
+              <div style="font-size: 13px; color: var(--muted)">Tech</div>
+              <div>HTML · CSS · JavaScript · Node · C++ · SQL · Java</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div class="avatar">
+            <img src="images/fiaz.jpg" alt="avatar" />
+          </div>
+          <div style="margin-top: 12px">
+            <div style="font-weight: 700">Quick stats</div>
+            <div style="color: var(--muted); font-size: 13px; margin-top: 6px">
+              3+ projects · beginner Java · Python scripts · Node web apps
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="projects">
+        <h2 style="margin-bottom: 12px">Projects</h2>
+        <div class="grid">
+          <!-- Project item: copy this block to add more -->
+          <article class="project card">
+            <img
+              src="https://images.unsplash.com/photo-1526378721128-7b12b8ea8b33?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder"
+              alt="project"
+            />
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              "
+            >
+              <div>
+                <div style="font-weight: 700">Library Web App</div>
+                <div style="font-size: 13px; color: var(--muted)">
+                  Node · Express · Handlebars · MongoDB
+                </div>
+              </div>
+              <div>
+                <a class="btn" href="#" target="_blank">View</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project card">
+            <img
+              src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder"
+              alt="project"
+            />
+            <div class="proj-meta">
+              <div>
+                <div style="font-weight: 700">Rent Invoice Generator</div>
+                <div style="font-size: 13px; color: var(--muted)">
+                  Python · PDF automation
+                </div>
+              </div>
+              <a class="btn" href="#">Code</a>
+            </div>
+          </article>
+
+          <article class="project card">
+            <img
+              src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder"
+              alt="project"
+            />
+            <div class="proj-meta">
+              <div>
+                <div style="font-weight: 700">Net Tools</div>
+                <div style="font-size: 13px; color: var(--muted)">
+                  Small scripts for networking tasks
+                </div>
+              </div>
+              <a class="btn" href="#">Demo</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="about" style="margin-top: 22px">
+        <h2>About me</h2>
+        <div class="card" style="margin-top: 10px">
+          <p style="color: var(--muted)">
+            I am a student in Computer Science. I like building useful tools,
+            exploring web development, and learning cybersecurity techniques. I
+            enjoy problem solving and take on small freelance/academic projects.
+          </p>
+
+          <div
+            style="display: flex; gap: 18px; margin-top: 14px; flex-wrap: wrap"
+          >
+            <div style="flex: 1; min-width: 220px">
+              <div style="font-weight: 700">Skills</div>
+              <div class="skills" style="margin-top: 8px">
+                <span class="pill">HTML</span><span class="pill">CSS</span
+                ><span class="pill">JavaScript</span
+                ><span class="pill">Node</span><span class="pill">Python</span>
+              </div>
+            </div>
+
+            <div style="flex: 1; min-width: 220px">
+              <div style="font-weight: 700">Experience</div>
+              <div
+                style="color: var(--muted); font-size: 13px; margin-top: 8px"
+              >
+                Coursework projects, small tools, and assignments involving web
+                apps and automation.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" style="margin-top: 22px">
+        <h2>Contact</h2>
+        <div
+          class="card"
+          style="
+            margin-top: 10px;
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 18px;
+          "
+        >
+          <div>
+            <form id="contactForm">
+              <input id="name" placeholder="Your name" required />
+              <input id="email" placeholder="Email" type="email" required />
+              <textarea id="message" placeholder="Message" required></textarea>
+              <div style="display: flex; gap: 10px">
+                <button type="submit" class="btn cta">Send message</button>
+                <a
+                  class="btn"
+                  href="mailto:your.email@example.com?subject=Hello%20Shah"
+                  >Email me</a
+                >
+              </div>
+            </form>
+          </div>
+          <aside
+            style="
+              padding: 12px;
+              border-radius: 10px;
+              background: rgba(255, 255, 255, 0.02);
+            "
+          >
+            <div style="font-weight: 700">Quick contact</div>
+            <div style="color: var(--muted); margin-top: 8px">
+              Email: fiaz3400@gmail.com
+            </div>
+            <div style="color: var(--muted); margin-top: 6px">
+              Location: Toronto, Ontario
+            </div>
+            <div style="color: var(--muted); margin-top: 6px">
+              Open to: internships · freelance
+            </div>
+            <div style="color: var(--muted); margin-top: 6px">
+              Phone number: 01703400450 (Bangladesh), +1-647-901-0040 (Canada)
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <footer>
+        <div>Made by Shah Ahmed (Fiaz)</div>
+        <div style="margin-top: 6px">Work in progress</div>
+      </footer>
+    </div>
+
+    <script>
+      // Tiny interactivity: contact form -> opens mail client with prefilled content (fallback)
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const name = document.getElementById("name").value || "No name";
+          const email =
+            document.getElementById("email").value || "no-reply@example.com";
+          const msg = document.getElementById("message").value || "";
+          const subject = encodeURIComponent("Portfolio contact from " + name);
+          const body = encodeURIComponent(
+            "Name: " + name + "\nEmail: " + email + "\n\n" + msg
+          );
+          // open mail client
+          window.location = `mailto:fiaz3400@gmail.com?subject=${subject}&body=${body}`;
+        });
+
+      // Small progress animations for skill bars
+      window.addEventListener("load", () => {
+        document.querySelectorAll(".prog > i").forEach((el, idx) => {
+          const pct = [80, 70, 60][idx] || 50; // default values; change in HTML if needed
+          setTimeout(() => {
+            el.style.width = pct + "%";
+          }, 300 + idx * 150);
+        });
+      });
+    </script>
+  </body>
+</html>
